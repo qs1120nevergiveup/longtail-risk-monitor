@@ -1,0 +1,24 @@
+# Environment variables (never commit real keys)
+.env
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Old brief files (keep only brief_latest.md)
+brief_20*.md
+
+# OS artifacts
+.DS_Store
+
+# Secrets / credentials
+*.key
+*.pem
+.env.*
+!.env.example
+
+# Build / deploy artifacts
+.wrangler/
+.venv/
+venv/
+*.log

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Long Tail Risk Monitor</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- 页眉 -->
+  <header class="header">
+    <h1>Long Tail Risk Monitor</h1>
+    <p class="subtitle">Solana 长尾币风控监测</p>
+    <p class="gen-time">生成时间：<span id="gen-time">--</span></p>
+  </header>
+
+  <!-- 归因行 -->
+  <div class="attribution">Data by CoinGecko API</div>
+
+  <!-- 示例数据横幅 -->
+  <div id="sample-banner" class="sample-banner hidden">
+    <span id="sample-text"></span>
+  </div>
+
+  <!-- 统计卡片区 -->
+  <section class="stats-grid">
+    <div id="stat-markets" class="stat-card">
+      <div class="stat-value">--</div>
+      <div class="stat-label">全市场扫描</div>
+    </div>
+    <div id="stat-pool" class="stat-card">
+      <div class="stat-value">--</div>
+      <div class="stat-label">长尾池隔离</div>
+    </div>
+    <div id="stat-verified" class="stat-card">
+      <div class="stat-value">--</div>
+      <div class="stat-label">核验标的</div>
+    </div>
+    <div id="stat-counts" class="stat-card">
+      <div class="stat-value">--</div>
+      <div class="stat-label">结论分布</div>
+    </div>
+  </section>
+
+  <!-- 筛选按钮组 -->
+  <section class="filter-group">
+    <button class="filter-btn active" data-filter="all">全部</button>
+    <button class="filter-btn" data-filter="不碰">不碰</button>
+    <button class="filter-btn" data-filter="小仓观察">小仓观察</button>
+    <button class="filter-btn" data-filter="关注">关注</button>
+  </section>
+
+  <!-- 代币列表容器 -->
+  <div class="section-heading">
+    <h2>异动榜 Top 5</h2>
+    <p>共核验标的中异动最显著的 5 只；全部结论分布见上方「结论分布」统计，筛选器仅作用于这 5 只。</p>
+  </div>
+  <main id="token-list" class="token-list">
+    <!-- JS 动态渲染 -->
+  </main>
+
+  <!-- 加载失败提示 -->
+  <div id="load-error" class="load-error hidden">
+    数据加载失败，请稍后刷新
+  </div>
+
+  <!-- 钱包视图（只读） -->
+  <section id="wallet" class="wallet-section">
+    <h2>钱包视图（只读）</h2>
+    <div id="wallet-body" class="wallet-body">
+      <p class="wallet-loading">钱包数据加载中…</p>
+    </div>
+  </section>
+
+  <!-- 方法口径区 -->
+  <section class="methodology">
+    <h2>方法口径</h2>
+    <div class="method-content">
+      <div class="method-item">
+        <strong>长尾定义：</strong>
+        市值排名 > 100 且市值 $1M–$100M 且 24h 量 > $10k，剔除稳定币。
+      </div>
+      <div class="method-item">
+        <strong>量能突破：</strong>
+        24h 量 / 近 7 日均量 ≥ 2.0x 触发；量峰突破 = 24h 量超过前 19 日单日量峰值；≥ 5.0x 为异常量能、≥ 8.0x 为极端量能。小仓观察要求量能突破温和（2.0x–5.0x）且未触发量峰突破。
+      </div>
+      <div class="method-item">
+        <strong>AI 解释：</strong>
+        每只币附一条 LLM 解释（一句话，只用已核验的数字）；结论与三关口仍由规则算出，AI 不参与决策。解释逐数核对通过后才展示并标注“AI 解释 · 逐数核对通过”，核对失败时只显示规则理由。
+      </div>
+      <div class="method-item">
+        <strong>三关口止损：</strong>
+        L1 -8% / L2 -15% / L3 -25%（参考价为现价）。不碰类不设买入价；小仓观察限仓 1-2%，破 L1 止损。
+      </div>
+      <div class="method-item">
+        <strong>免责声明：</strong>
+        Not investment advice. Read-only monitor; no trading, no wallet.
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="footer">
+    <p>GitHub repo: link on submission</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

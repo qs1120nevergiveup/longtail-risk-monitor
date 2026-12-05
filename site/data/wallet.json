@@ -1,0 +1,10 @@
+{
+  "address": "CtFvTkoX8frHHSK16yJL3qaHhR9w7pozmxhnFTLTYhUp",
+  "status": "empty",
+  "total_usd": 0.0,
+  "token_count": 0,
+  "tokens": [],
+  "generated_cst": "2026-12-05 23:41:08 CST",
+  "source": "CoinGecko onchain API (read-only)",
+  "note": "No token holdings yet (200, balances empty)."
+}
